@@ -236,7 +236,7 @@ Resultado obtenido: **35 PASS / 0 FAIL**.
 | Evidencia | Archivo |
 | :--- | :--- |
 | Reporte de casos y respuestas | `docs/evidencias-verificacion.md` |
-| Swagger UI cargado | `docs/evidencias/01-swagger-ui.png` |
+| Swagger UI cargado | `docs/evidencias/01-swagger-catalogo.png` |
 | Login ADMIN desde Swagger (200) | `docs/evidencias/02-swagger-login-200.png` |
 | Token JWT configurado en Authorize | `docs/evidencias/03-swagger-authorize.png` |
 | Catálogo protegido consultado (200) | `docs/evidencias/04-swagger-libros-200.png` |
