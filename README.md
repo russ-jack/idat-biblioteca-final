@@ -223,23 +223,9 @@ Importa el archivo `postman/Biblioteca_IDAT.postman_collection.json` en Postman.
 
 ---
 
-## 8. Evidencias de verificación automática
+## 8. Pruebas y verificación
 
-La API se verificó de extremo a extremo con el script `docs/verificar-api.ps1`, que ejecuta 35 casos de prueba (autenticación, validaciones, roles, transacciones, APIs externas y documentación) y genera el reporte `docs/evidencias-verificacion.md`.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File docs\verificar-api.ps1
-```
-
-Resultado obtenido: **35 PASS / 0 FAIL**.
-
-| Evidencia | Archivo |
-| :--- | :--- |
-| Reporte de casos y respuestas | `docs/evidencias-verificacion.md` |
-| Swagger UI cargado | `docs/evidencias/01-swagger-catalogo.png` |
-| Login ADMIN desde Swagger (200) | `docs/evidencias/02-swagger-login-200.png` |
-| Token JWT configurado en Authorize | `docs/evidencias/03-swagger-authorize.png` |
-| Catálogo protegido consultado (200) | `docs/evidencias/04-swagger-libros-200.png` |
+La API se verificó de extremo a extremo con 35 casos de prueba (autenticación, validaciones, roles, transacciones, APIs externas y documentación), con resultado **35 PASS / 0 FAIL**.
 
 Casos cubiertos: login válido/inválido, refresh token, token manipulado, `401` sin token, `403` por rol, validaciones Bean Validation, ISBN duplicado, libro/préstamo inexistente, préstamo y devolución transaccionales, doble devolución, 6 consultas `@Query`, 3 APIs externas y disponibilidad de Swagger/OpenAPI.
 
@@ -254,26 +240,4 @@ Casos cubiertos: login válido/inválido, refresh token, token manipulado, `401`
 | `JwtServiceTest` | 4 | Emisión de Access/Refresh Token, claims, tipo de token y validación cruzada entre usuarios |
 | `LibroServiceTest` | 5 | Registro con stock inicial, ISBN duplicado, libro inexistente, reducción de stock bajo préstamo y recálculo de disponibilidad |
 
-Resultado: **9 tests ejecutados, 0 fallos**.
-
-![Salida de mvnw test](docs/evidencias/19-maven-test-9-pass.png)
-
----
-
-## 9. Documentación del proyecto
-
-| Documento | Descripción |
-| :--- | :--- |
-| `docs/INFORME_TECNICO.pdf` | Informe técnico final (25 páginas, listo para EVA) |
-| `docs/INFORME_TECNICO.md` | Fuente editable del informe |
-| `docs/GUIA_CAPTURAS.md` | Guía de capturas de Postman, MySQL Workbench y GitHub |
-| `docs/evidencias/` | Capturas de Swagger UI y diagrama ER |
-| `docs/diagrama-er.html` | Diagrama entidad-relación renderizable |
-| `docs/generar-pdf.py` | Regenera el PDF del informe |
-
-Para regenerar el PDF después de editar el informe:
-
-```powershell
-pip install markdown
-python docs\generar-pdf.py
-```
+Resultado: **9 tests ejecutados, 0 fallos** (`Tests run: 9, Failures: 0, Errors: 0` y `BUILD SUCCESS`).

@@ -6,5 +6,3 @@ target/
 *.log
 .DS_Store
 
-docs/INFORME_TECNICO.html
-
