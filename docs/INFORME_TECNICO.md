@@ -330,6 +330,10 @@ powershell -ExecutionPolicy Bypass -File docs\verificar-api.ps1
 # Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
 ```
 
+**Resultado real en consola: 9 pruebas, 0 fallos y `BUILD SUCCESS`.**
+
+![Salida de mvnw test](evidencias/19-maven-test-9-pass.png)
+
 ### 7.4 Evidencias de Postman
 
 > Capturas tomadas por el equipo en la aplicación Postman (ver `docs/GUIA_CAPTURAS.md`).

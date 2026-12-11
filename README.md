@@ -256,6 +256,8 @@ Casos cubiertos: login válido/inválido, refresh token, token manipulado, `401`
 
 Resultado: **9 tests ejecutados, 0 fallos**.
 
+![Salida de mvnw test](docs/evidencias/19-maven-test-9-pass.png)
+
 ---
 
 ## 9. Documentación del proyecto

@@ -82,6 +82,24 @@ docs/evidencias/
 
 ---
 
+## 1.5 Consola — `mvnw test` (ya incluida)
+
+**Archivo listo:** `evidencias/19-maven-test-9-pass.png`
+
+Es la captura real de la ventana de consola ejecutando las pruebas: muestra `Tests run: 9, Failures: 0, Errors: 0` y `BUILD SUCCESS`.
+
+Si tu docente pide regenerarla en tu máquina:
+
+```powershell
+cd C:\Users\User\Documents\Jakyri\idat-biblioteca-final
+$env:JAVA_HOME = 'C:\Users\User\.jdks\jdk-25.0.5.1+2'
+.\mvnw.cmd test
+```
+
+Cuando termine, captura la ventana con **Win + Shift + S** y guarda la imagen como `docs/evidencias/19-maven-test-9-pass.png`.
+
+---
+
 ## 2. MySQL Workbench (4 capturas)
 
 ### Preparación
@@ -187,6 +205,7 @@ El informe está en `docs/INFORME_TECNICO.md` y usa rutas relativas a `docs/evid
 
 - [ ] API corriendo y verificada (`docs/verificar-api.ps1` → 35 PASS)
 - [ ] Pruebas unitarias (`.\mvnw.cmd test` → 9 PASS)
+- [x] Captura de `mvnw test` en consola (`19-maven-test-9-pass.png`)
 - [ ] Capturas Swagger 01 a 08 (ya incluidas)
 - [ ] Captura del diagrama ER (ya incluida: `00-diagrama-er.png`)
 - [ ] Capturas Postman 09 a 13
