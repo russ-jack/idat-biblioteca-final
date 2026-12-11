@@ -1,0 +1,286 @@
+{
+  "info": {
+    "name": "API Biblioteca Universitaria - IDAT (Evaluación Final)",
+    "description": "Colección completa para probar JWT, Roles (ADMIN/USUARIO), JPA/MySQL, Transacciones y APIs Externas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "adminToken", "value": "" },
+    { "key": "usuarioToken", "value": "" },
+    { "key": "refreshToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Autenticación (JWT)",
+      "item": [
+        {
+          "name": "Login ADMIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.accessToken) { pm.collectionVariables.set('adminToken', res.accessToken); }",
+                  "if (res.refreshToken) { pm.collectionVariables.set('refreshToken', res.refreshToken); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@idat.edu.pe\",\n  \"password\": \"Admin123!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Login USUARIO",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.accessToken) { pm.collectionVariables.set('usuarioToken', res.accessToken); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@idat.edu.pe\",\n  \"password\": \"Usuario123!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Registrar nuevo USUARIO",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoUniversitario\": \"EST202699\",\n  \"nombres\": \"Mateo\",\n  \"apellidos\": \"Rojas Vega\",\n  \"email\": \"mateo.rojas@idat.edu.pe\",\n  \"password\": \"Mateo123!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/refresh", "host": ["{{baseUrl}}"], "path": ["api", "auth", "refresh"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Libros (Catálogo)",
+      "item": [
+        {
+          "name": "Listar catálogo (USUARIO)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{usuarioToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/libros", "host": ["{{baseUrl}}"], "path": ["api", "libros"] }
+          }
+        },
+        {
+          "name": "Buscar por título o autor (@Query)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{usuarioToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/libros/buscar?termino=Java",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "libros", "buscar"],
+              "query": [{ "key": "termino", "value": "Java" }]
+            }
+          }
+        },
+        {
+          "name": "Disponibles por categoría (@Query)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{usuarioToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/libros/disponibles?categoria=Programación Java",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "libros", "disponibles"],
+              "query": [{ "key": "categoria", "value": "Programación Java" }]
+            }
+          }
+        },
+        {
+          "name": "Registrar libro (Solo ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbn\": \"9780134494166\",\n  \"titulo\": \"Clean Architecture\",\n  \"autor\": \"Robert C. Martin\",\n  \"editorial\": \"Prentice Hall\",\n  \"anioPublicacion\": 2017,\n  \"categoria\": \"Arquitectura de Software\",\n  \"stockTotal\": 6\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/libros", "host": ["{{baseUrl}}"], "path": ["api", "libros"] }
+          }
+        },
+        {
+          "name": "Prueba 403 Forbidden (USUARIO intenta crear libro)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{usuarioToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbn\": \"9780134494169\",\n  \"titulo\": \"Intento no autorizado\",\n  \"autor\": \"Anonimo\",\n  \"editorial\": \"IDAT\",\n  \"anioPublicacion\": 2026,\n  \"categoria\": \"Test\",\n  \"stockTotal\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/libros", "host": ["{{baseUrl}}"], "path": ["api", "libros"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Préstamos y Devoluciones",
+      "item": [
+        {
+          "name": "Registrar Préstamo (@Transactional - Solo ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 2,\n  \"libroId\": 1,\n  \"fechaDevolucionEsperada\": \"2026-12-20\",\n  \"observaciones\": \"Préstamo regular de 7 días\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/prestamos", "host": ["{{baseUrl}}"], "path": ["api", "prestamos"] }
+          }
+        },
+        {
+          "name": "Mis Préstamos (USUARIO - @Query)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{usuarioToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/prestamos/mis-prestamos", "host": ["{{baseUrl}}"], "path": ["api", "prestamos", "mis-prestamos"] }
+          }
+        },
+        {
+          "name": "Registrar Devolución (@Transactional - Solo ADMIN)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observaciones\": \"Libro devuelto en buen estado\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/prestamos/1/devolucion", "host": ["{{baseUrl}}"], "path": ["api", "prestamos", "1", "devolucion"] }
+          }
+        },
+        {
+          "name": "Listar Préstamos Vencidos (@Query - Solo ADMIN)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/prestamos/vencidos", "host": ["{{baseUrl}}"], "path": ["api", "prestamos", "vencidos"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Usuarios y Roles (Solo ADMIN)",
+      "item": [
+        {
+          "name": "Listar usuarios",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/usuarios", "host": ["{{baseUrl}}"], "path": ["api", "usuarios"] }
+          }
+        },
+        {
+          "name": "Buscar por rol (@Query)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios/por-rol?rol=ROLE_USUARIO",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "usuarios", "por-rol"],
+              "query": [{ "key": "rol", "value": "ROLE_USUARIO" }]
+            }
+          }
+        },
+        {
+          "name": "Buscar por nombre o código (@Query)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios/buscar?texto=EST",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "usuarios", "buscar"],
+              "query": [{ "key": "texto", "value": "EST" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. APIs Externas (1 por alumno)",
+      "item": [
+        {
+          "name": "Alumno 1 - OpenLibrary ISBN (RestTemplate Síncrono)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/externo/isbn/9780132350884", "host": ["{{baseUrl}}"], "path": ["api", "externo", "isbn", "9780132350884"] }
+          }
+        },
+        {
+          "name": "Alumno 2 - OpenLibrary Search (WebClient Asíncrono)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{usuarioToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/externo/buscar-libros?q=spring+boot",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "externo", "buscar-libros"],
+              "query": [{ "key": "q", "value": "spring+boot" }]
+            }
+          }
+        },
+        {
+          "name": "Alumno 3 - Feriados Perú Nager.Date (RestTemplate Síncrono)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{usuarioToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/externo/feriados/2026", "host": ["{{baseUrl}}"], "path": ["api", "externo", "feriados", "2026"] }
+          }
+        }
+      ]
+    }
+  ]
+}

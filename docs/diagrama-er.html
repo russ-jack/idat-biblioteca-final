@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Diagrama Entidad-Relación - Biblioteca IDAT</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 36px 40px;
+    background: #ffffff;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+  }
+  header { border-bottom: 3px solid #0e7490; padding-bottom: 14px; margin-bottom: 26px; }
+  h1 { margin: 0 0 6px; font-size: 24px; color: #0e7490; }
+  p.sub { margin: 0; font-size: 13px; color: #64748b; }
+  #diagrama { text-align: center; }
+  footer { margin-top: 26px; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Diagrama Entidad-Relación</h1>
+    <p class="sub">API RESTful de Gestión de Biblioteca Universitaria (IDAT) &middot; MySQL 8.0 &middot; JPA / Hibernate</p>
+  </header>
+  <div id="diagrama">
+    <pre class="mermaid">
+erDiagram
+    ROLES {
+        bigint id PK
+        varchar nombre UK
+        varchar descripcion
+    }
+    USUARIOS {
+        bigint id PK
+        varchar codigo_universitario UK
+        varchar nombres
+        varchar apellidos
+        varchar email UK
+        varchar password
+        boolean activo
+        datetime fecha_registro
+    }
+    USUARIO_ROLES {
+        bigint usuario_id PK, FK
+        bigint rol_id PK, FK
+    }
+    LIBROS {
+        bigint id PK
+        varchar isbn UK
+        varchar titulo
+        varchar autor
+        varchar editorial
+        int anio_publicacion
+        varchar categoria
+        int stock_total
+        int stock_disponible
+        boolean activo
+        datetime fecha_creacion
+    }
+    PRESTAMOS {
+        bigint id PK
+        bigint usuario_id FK
+        bigint libro_id FK
+        date fecha_prestamo
+        date fecha_devolucion_esperada
+        date fecha_devolucion_real
+        varchar estado
+        varchar observaciones
+    }
+
+    USUARIOS ||--o{ USUARIO_ROLES : "tiene"
+    ROLES ||--o{ USUARIO_ROLES : "asignado_a"
+    USUARIOS ||--o{ PRESTAMOS : "solicita"
+    LIBROS ||--o{ PRESTAMOS : "se_presta_en"
+    </pre>
+  </div>
+  <footer>Relaciones: Usuario-Rol (muchos a muchos), Usuario-Prestamo (uno a muchos), Libro-Prestamo (uno a muchos).</footer>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'base', er: { diagramPadding: 24, layoutDirection: 'TB' },
+      themeVariables: { primaryColor: '#ecfeff', primaryBorderColor: '#0e7490', lineColor: '#155e75', primaryTextColor: '#0f172a' } });
+  </script>
+</body>
+</html>
